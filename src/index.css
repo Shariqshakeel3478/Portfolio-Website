@@ -2,3 +2,7 @@
 .sharp-card {
     border-radius: 0px !important;
 }
+
+html {
+  scroll-behavior: smooth;
+}

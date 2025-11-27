@@ -3,10 +3,9 @@ import { motion } from "framer-motion";
 
 export default function Experiences() {
 
-
-    const primary = "text-[#1A73E8]";
-    const bgPrimary = "bg-[#1A73E8]";
-    const bgSoft = "bg-[#F4F7FF]";
+    const primary = "text-[#0D9488]";
+    const bgPrimary = "bg-[#0D9488]";
+    const bgSoft = "bg-[#F9FAFB]";
 
     const experiences = [
         {
@@ -45,13 +44,13 @@ export default function Experiences() {
     ];
 
     return (
-        <section id="experience" className="py-24 bg-white">
+        <section id="experience" className={`py-24 ${bgSoft}`}>
             <div className="container mx-auto px-6">
 
-
+                {/* Heading */}
                 <div className="text-center mb-24">
                     <motion.h2
-                        className="text-5xl font-extrabold text-slate-900"
+                        className="text-5xl font-extrabold text-[#111827]"
                         initial={{ opacity: 0, y: -30 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
@@ -61,7 +60,7 @@ export default function Experiences() {
                     </motion.h2>
 
                     <motion.p
-                        className="text-slate-600 mt-4 max-w-2xl mx-auto text-lg"
+                        className="text-gray-700 mt-4 max-w-2xl mx-auto text-lg"
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
@@ -78,10 +77,11 @@ export default function Experiences() {
                         transition={{ duration: 0.8 }}
                     />
                 </div>
+
                 <div className="relative max-w-4xl mx-auto">
 
                     {/* Vertical Timeline Line */}
-                    <div className="absolute left-6 top-0 h-full w-[2px] bg-gradient-to-b from-blue-600 to-blue-200"></div>
+                    <div className={`absolute left-6 top-0 h-full w-[2px] ${bgPrimary} opacity-30`}></div>
 
                     {experiences.map((exp, index) => (
                         <div
@@ -89,32 +89,32 @@ export default function Experiences() {
                             className="relative flex items-start gap-8 mb-16 group"
                         >
                             {/* Index Circle */}
-                            <div className="min-w-[48px] min-h-[48px] bg-blue-600 text-white text-lg font-bold
+                            <div className={`${bgPrimary} text-white min-w-[48px] min-h-[48px] text-lg font-bold
                                             flex items-center justify-center shadow-md 
-                                            group-hover:bg-blue-700 transition">
+                                            group-hover:bg-[#0B7A74] transition`}>
                                 {index + 1}
                             </div>
 
                             {/* Experience Card */}
                             <div
-                                className="flex-1 bg-gray-50 border border-gray-200 shadow-sm p-8 
+                                className="flex-1 bg-white border border-gray-200 shadow-sm p-8 
                                            transform transition duration-300 
                                            group-hover:-translate-y-2 group-hover:shadow-xl 
-                                           group-hover:border-blue-500"
+                                           group-hover:border-[#0D9488]"
                                 style={{ borderRadius: "0px" }}
                             >
                                 <div className="flex justify-between items-start mb-4">
                                     <div>
-                                        <h3 className="text-2xl font-bold text-gray-900 tracking-tight">
+                                        <h3 className="text-2xl font-bold text-[#111827] tracking-tight">
                                             {exp.position}
                                         </h3>
-                                        <p className="text-blue-600 font-semibold text-lg">
+                                        <p className={`${primary} font-semibold text-lg`}>
                                             {exp.company}
                                         </p>
                                     </div>
 
-                                    <span className="px-4 py-2 bg-blue-50 border border-blue-200 text-blue-700 
-                                                     font-medium text-sm"
+                                    <span className={`px-4 py-2 bg-[#E6F5F4] border border-[#B2DFDA] ${primary} 
+                                                     font-medium text-sm`}
                                         style={{ borderRadius: "0px" }}
                                     >
                                         {exp.period}
@@ -125,7 +125,7 @@ export default function Experiences() {
                                 <ul className="space-y-2 mb-6">
                                     {exp.description.map((item, idx) => (
                                         <li key={idx} className="flex items-start text-gray-600">
-                                            <span className="text-blue-600 mr-2">▢</span>
+                                            <span className={`${primary} mr-2`}>▢</span>
                                             {item}
                                         </li>
                                     ))}
@@ -136,8 +136,8 @@ export default function Experiences() {
                                     {exp.technologies.map((tech, idx) => (
                                         <span
                                             key={idx}
-                                            className="px-3 py-1 bg-white border text-gray-800 text-sm
-                                                       font-medium"
+                                            className={`px-3 py-1 bg-white border text-gray-800 text-sm
+                                                       font-medium border-gray-300`}
                                             style={{ borderRadius: "0px" }}
                                         >
                                             {tech}

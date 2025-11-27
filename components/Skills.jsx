@@ -8,10 +8,9 @@ import { SiMongodb, SiTailwindcss, SiRedux } from "react-icons/si";
 
 export default function Skills() {
 
-
-    const primary = "text-[#1A73E8]";
-    const bgPrimary = "bg-[#1A73E8]";
-    const bgSoft = "bg-[#F4F7FF]";
+    const primary = "text-[#0D9488]";
+    const bgPrimary = "bg-[#0D9488]";
+    const bgSoft = "bg-[#F9FAFB]";
 
     const skills = [
         { name: "HTML5", icon: <FaHtml5 className="text-orange-500" /> },
@@ -35,18 +34,14 @@ export default function Skills() {
     };
 
     return (
-        <section id="skills" className="py-24 bg-[#F4F7FF] relative overflow-hidden">
-
-            {/* Background Accent Shapes */}
-            <div className="absolute top-0 left-0 w-[300px] h-[300px] bg-blue-200 opacity-20 blur-[120px]" />
-            <div className="absolute bottom-0 right-0 w-[350px] h-[350px] bg-purple-300 opacity-20 blur-[120px]" />
+        <section id="skills" className={`py-24 ${bgSoft} relative overflow-hidden`}>
 
             <div className="container mx-auto px-6 max-w-7xl relative">
 
                 {/* Heading */}
                 <div className="text-center mb-24">
                     <motion.h2
-                        className="text-5xl font-extrabold text-slate-900"
+                        className="text-5xl font-extrabold text-[#111827]"
                         initial={{ opacity: 0, y: -30 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
@@ -56,7 +51,7 @@ export default function Skills() {
                     </motion.h2>
 
                     <motion.p
-                        className="text-slate-600 mt-4 max-w-2xl mx-auto text-lg"
+                        className="text-gray-700 mt-4 max-w-2xl mx-auto text-lg"
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
@@ -84,27 +79,26 @@ export default function Skills() {
                             whileInView="visible"
                             viewport={{ once: true }}
                             custom={index}
-
-                            className="
+                            className={`
                                 group
-                                bg-white/80 backdrop-blur-sm border border-gray-300 
+                                bg-white border border-gray-200 
                                 p-8 shadow-md
                                 hover:shadow-xl hover:-translate-y-2 
                                 transition-all duration-300 cursor-default
                                 flex flex-col items-center gap-4 
                                 sharp-card
-                            "
+                            `}
                         >
                             <motion.div
                                 className="text-6xl group-hover:scale-110 transition-transform duration-300"
-                                whileHover={{ rotate: 8 }}
+                                whileHover={{ rotate: 8, color: "#0D9488" }}
                             >
                                 {skill.icon}
                             </motion.div>
 
                             <motion.h3
-                                className="text-lg font-semibold text-gray-800"
-                                whileHover={{ scale: 1.05 }}
+                                className="text-lg font-semibold text-[#111827]"
+                                whileHover={{ scale: 1.05, color: "#0D9488" }}
                             >
                                 {skill.name}
                             </motion.h3>
@@ -116,9 +110,4 @@ export default function Skills() {
     );
 }
 
-/* Add this in your global CSS (optional but recommended for sharp corners) */
-/* 
-.sharp-card {
-    border-radius: 0px !important;
-}
-*/
+/* Global CSS for sharp corners */
