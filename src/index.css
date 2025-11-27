@@ -1,0 +1,4 @@
+@import "tailwindcss";
+.sharp-card {
+    border-radius: 0px !important;
+}
