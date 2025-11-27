@@ -44,13 +44,13 @@ export default function Experiences() {
     ];
 
     return (
-        <section id="experience" className={`py-24 ${bgSoft}`}>
+        <section id="experience" className={`py-24 ${bgSoft} dark:bg-gray-900`}>
             <div className="container mx-auto px-6">
 
                 {/* Heading */}
                 <div className="text-center mb-24">
                     <motion.h2
-                        className="text-5xl font-extrabold text-[#111827]"
+                        className="text-5xl font-extrabold text-[#111827] dark:text-white"
                         initial={{ opacity: 0, y: -30 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
@@ -60,7 +60,7 @@ export default function Experiences() {
                     </motion.h2>
 
                     <motion.p
-                        className="text-gray-700 mt-4 max-w-2xl mx-auto text-lg"
+                        className="text-gray-700 dark:text-gray-300 mt-4 max-w-2xl mx-auto text-lg"
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
@@ -78,44 +78,40 @@ export default function Experiences() {
                     />
                 </div>
 
+                {/* Timeline */}
                 <div className="relative max-w-4xl mx-auto">
-
                     {/* Vertical Timeline Line */}
-                    <div className={`absolute left-6 top-0 h-full w-[2px] ${bgPrimary} opacity-30`}></div>
+                    <div className={`hidden md:block absolute left-6 top-0 h-full w-[2px] ${bgPrimary} opacity-30`}></div>
 
                     {experiences.map((exp, index) => (
                         <div
                             key={index}
-                            className="relative flex items-start gap-8 mb-16 group"
+                            className="relative flex flex-col md:flex-row md:items-start gap-8 mb-16"
                         >
                             {/* Index Circle */}
-                            <div className={`${bgPrimary} text-white min-w-[48px] min-h-[48px] text-lg font-bold
-                                            flex items-center justify-center shadow-md 
-                                            group-hover:bg-[#0B7A74] transition`}>
+                            <div className={`${bgPrimary} text-white w-12 h-12 text-lg font-bold
+                                            flex items-center justify-center rounded-full shadow-md 
+                                            md:shrink-0`}>
                                 {index + 1}
                             </div>
 
                             {/* Experience Card */}
                             <div
-                                className="flex-1 bg-white border border-gray-200 shadow-sm p-8 
-                                           transform transition duration-300 
-                                           group-hover:-translate-y-2 group-hover:shadow-xl 
-                                           group-hover:border-[#0D9488]"
-                                style={{ borderRadius: "0px" }}
+                                className="flex-1 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 shadow-sm p-6 md:p-8
+                                           transform transition duration-300 hover:-translate-y-2 hover:shadow-xl hover:border-[#0D9488] rounded-md"
                             >
-                                <div className="flex justify-between items-start mb-4">
+                                <div className="flex flex-col md:flex-row md:justify-between md:items-start mb-4">
                                     <div>
-                                        <h3 className="text-2xl font-bold text-[#111827] tracking-tight">
+                                        <h3 className="text-2xl font-bold text-[#111827] dark:text-white tracking-tight">
                                             {exp.position}
                                         </h3>
-                                        <p className={`${primary} font-semibold text-lg`}>
+                                        <p className={`${primary} dark:text-teal-400 font-semibold text-lg`}>
                                             {exp.company}
                                         </p>
                                     </div>
 
-                                    <span className={`px-4 py-2 bg-[#E6F5F4] border border-[#B2DFDA] ${primary} 
-                                                     font-medium text-sm`}
-                                        style={{ borderRadius: "0px" }}
+                                    <span className={`mt-3 md:mt-0 px-4 py-2 bg-[#E6F5F4] dark:bg-teal-900 border border-[#B2DFDA] dark:border-teal-700 ${primary} dark:text-white
+                                                     font-medium text-sm rounded-md`}
                                     >
                                         {exp.period}
                                     </span>
@@ -124,8 +120,8 @@ export default function Experiences() {
                                 {/* Description */}
                                 <ul className="space-y-2 mb-6">
                                     {exp.description.map((item, idx) => (
-                                        <li key={idx} className="flex items-start text-gray-600">
-                                            <span className={`${primary} mr-2`}>▢</span>
+                                        <li key={idx} className="flex items-start text-gray-600 dark:text-gray-300">
+                                            <span className={`${primary} dark:text-teal-400 mr-2`}>▢</span>
                                             {item}
                                         </li>
                                     ))}
@@ -136,16 +132,13 @@ export default function Experiences() {
                                     {exp.technologies.map((tech, idx) => (
                                         <span
                                             key={idx}
-                                            className={`px-3 py-1 bg-white border text-gray-800 text-sm
-                                                       font-medium border-gray-300`}
-                                            style={{ borderRadius: "0px" }}
+                                            className="px-3 py-1 bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-white text-sm font-medium border border-gray-300 dark:border-gray-600 rounded-md"
                                         >
                                             {tech}
                                         </span>
                                     ))}
                                 </div>
                             </div>
-
                         </div>
                     ))}
                 </div>
